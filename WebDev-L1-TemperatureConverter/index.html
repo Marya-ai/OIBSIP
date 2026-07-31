@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ThermoCraft Precision — Elegant Temperature Converter</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Link to CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="app-wrapper">
+    <div class="converter-card">
+      
+      <!-- Card Header -->
+      <header class="card-header">
+        <div class="brand-badge">🔬 THERMOCRAFT v1.0</div>
+        <h1 class="card-title">Precision Conversion</h1>
+        <p class="card-subtitle">Convert temperature values seamlessly between Celsius, Fahrenheit, and Kelvin with absolute zero validation.</p>
+      </header>
+
+      <!-- Main Input Panel -->
+      <main class="card-body">
+        
+        <!-- Error Banner Container -->
+        <div class="error-banner" id="errorBanner" style="display: none;">
+          <span class="error-icon">⚠️</span>
+          <span class="error-text" id="errorText">Input exceeds absolute zero threshold!</span>
+        </div>
+
+        <div class="input-section">
+          <!-- Numeric Value Input -->
+          <div class="form-group val-group">
+            <label for="tempInput">Enter Temperature</label>
+            <div class="input-container">
+              <input type="text" id="tempInput" placeholder="0.00" value="0" autocomplete="off" required>
+              <button class="clear-btn" id="clearBtn" title="Reset fields">&times;</button>
+            </div>
+          </div>
+
+          <!-- Unit Selection -->
+          <div class="form-group unit-group">
+            <label>Input Unit</label>
+            <div class="unit-toggle-grid">
+              <label class="toggle-option">
+                <input type="radio" name="inputUnit" value="C" checked>
+                <span class="toggle-btn">Celsius (°C)</span>
+              </label>
+              <label class="toggle-option">
+                <input type="radio" name="inputUnit" value="F">
+                <span class="toggle-btn">Fahrenheit (°F)</span>
+              </label>
+              <label class="toggle-option">
+                <input type="radio" name="inputUnit" value="K">
+                <span class="toggle-btn">Kelvin (K)</span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Explicit Convert Trigger Button (Per Oasis checklist requirement) -->
+        <button type="button" class="convert-trigger-btn" id="convertBtn">
+          Convert Temperature Now
+        </button>
+
+        <!-- Conversions Output Grid -->
+        <div class="output-section">
+          <label class="section-label">Conversion Results</label>
+          <div class="results-grid">
+            
+            <!-- Output 1: Celsius -->
+            <div class="result-box" id="boxC">
+              <span class="res-unit-label">Celsius</span>
+              <div class="res-value-display">
+                <span class="res-number" id="valC">0.00</span>
+                <span class="res-unit-symbol">°C</span>
+              </div>
+            </div>
+
+            <!-- Output 2: Fahrenheit -->
+            <div class="result-box" id="boxF">
+              <span class="res-unit-label">Fahrenheit</span>
+              <div class="res-value-display">
+                <span class="res-number" id="valF">32.00</span>
+                <span class="res-unit-symbol">°F</span>
+              </div>
+            </div>
+
+            <!-- Output 3: Kelvin -->
+            <div class="result-box" id="boxK">
+              <span class="res-unit-label">Kelvin</span>
+              <div class="res-value-display">
+                <span class="res-number" id="valK">273.15</span>
+                <span class="res-unit-symbol">K</span>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </main>
+
+      <!-- Absolute Zero Info Panel -->
+      <footer class="card-footer">
+        <div class="info-toggle">
+          <span class="info-icon">ℹ️</span>
+          <span><strong>Absolute Zero Reference Boundaries:</strong></span>
+        </div>
+        <ul class="info-limits">
+          <li>Celsius Limit: <strong>&ge; -273.15°C</strong></li>
+          <li>Fahrenheit Limit: <strong>&ge; -459.67°F</strong></li>
+          <li>Kelvin Limit: <strong>&ge; 0 K</strong></li>
+        </ul>
+        <p class="footer-credit">Built by Marya Tadesse — Oasis Infobyte Web Designing Task 3</p>
+      </footer>
+
+    </div>
+  </div>
+
+  <!-- JavaScript Link -->
+  <script src="script.js"></script>
+</body>
+</html>
